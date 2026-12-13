@@ -1,9 +1,8 @@
 cask "texstudio@beta" do
   arch arm: "-m1"
 
-  version "4.9.10rc1"
-  sha256 arm:   "8d461f188f8c0b8405f37b068f008901d855dbad85a1217d30bba328179afa91",
-         intel: "3fb43075c90e833181249afbf834fbbc827746d78eb509d3ec9b851a08ab493a"
+  version "4.9.11alpha2"
+  sha256 arm: "dc79920c374519998efc39647195ae7871c8e0d3aa93ee164631c0a0dfd577f2"
 
   url "https://github.com/texstudio-org/texstudio/releases/download/#{version}/texstudio-#{version}-osx#{arch}.zip"
   name "TeXstudio"
