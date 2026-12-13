@@ -6,7 +6,10 @@ Provide [`texstudio`](https://github.com/texstudio-org/texstudio) casks:
 - `texstudio@beta`: prereleases only
 - `texstudio@all`: both stable and pre-releases
 
-Casks are conflict with each other.
+These casks conflict with each other.
+
+> [!NOTE]
+> Starting 4.9.11alpha2, TeXstudio stopped releasing pre-built apps for macOS Intel. See [`texstudio-org/texstudio#4783`](https://github.com/texstudio-org/texstudio/issues/4783).
 
 ## Install casks
 
