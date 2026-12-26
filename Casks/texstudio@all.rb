@@ -1,10 +1,8 @@
 cask "texstudio@all" do
-  arch arm: "-m1"
-
   version "4.9.11alpha2"
-  sha256 arm: "dc79920c374519998efc39647195ae7871c8e0d3aa93ee164631c0a0dfd577f2"
+  sha256 "dc79920c374519998efc39647195ae7871c8e0d3aa93ee164631c0a0dfd577f2"
 
-  url "https://github.com/texstudio-org/texstudio/releases/download/#{version}/texstudio-#{version}-osx#{arch}.zip"
+  url "https://github.com/texstudio-org/texstudio/releases/download/#{version}/texstudio-#{version}-osx-m1.zip"
   name "TeXstudio"
   desc "Fully featured LaTeX editor, both stable and beta versions"
   homepage "https://texstudio.org/"
@@ -33,13 +31,14 @@ cask "texstudio@all" do
     "texstudio-org/texstudio/texstudio",
     "texstudio-org/texstudio/texstudio@beta",
   ]
+  depends_on arch: :arm64
   depends_on macos: :sonoma
 
-  app "texstudio-#{version}-osx#{arch}.app"
+  app "texstudio-#{version}-osx-m1.app"
 
   postflight_steps do
     run "xattr",
-        args: ["-dr", "com.apple.quarantine", "{{appdir}}/texstudio-{{version}}-osx{{arch}}.app"]
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/texstudio-{{version}}-osx-m1.app"]
   end
 
   uninstall quit: "texstudio"
