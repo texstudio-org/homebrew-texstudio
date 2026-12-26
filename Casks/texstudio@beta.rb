@@ -1,10 +1,8 @@
 cask "texstudio@beta" do
-  arch arm: "-m1"
-
   version "4.9.11alpha2"
-  sha256 arm: "dc79920c374519998efc39647195ae7871c8e0d3aa93ee164631c0a0dfd577f2"
+  sha256 "dc79920c374519998efc39647195ae7871c8e0d3aa93ee164631c0a0dfd577f2"
 
-  url "https://github.com/texstudio-org/texstudio/releases/download/#{version}/texstudio-#{version}-osx#{arch}.zip"
+  url "https://github.com/texstudio-org/texstudio/releases/download/#{version}/texstudio-#{version}-osx-m1.zip"
   name "TeXstudio"
   desc "Fully featured LaTeX editor, beta version"
   homepage "https://texstudio.org/"
@@ -42,17 +40,18 @@ cask "texstudio@beta" do
   # more specifically, macOS 14.4 or higher, required by Qt 6.12.0
   # https://doc.qt.io/qt-6/macos.html
   # texstudio-org/texstudio@853b847 (update qt/poppler, 2026-10-09)
+  depends_on arch: :arm64
   depends_on macos: :sonoma
 
   # It's NOT recommended to rename the target only for removing version numbers.
   # https://docs.brew.sh/Cask-Cookbook#target-should-only-be-used-in-select-cases
-  app "texstudio-#{version}-osx#{arch}.app"
+  app "texstudio-#{version}-osx-m1.app"
 
   # learnt from https://github.com/Homebrew/homebrew-cask/blob/03a0edb4616198f6f64b285dbf842bc3b73a7f31/Casks/p/parallels.rb#L36-L41
   # and https://github.com/Homebrew/homebrew-cask/commit/adfc07a7bc28a32037851be4d7a0bd4f8b239565
   postflight_steps do
     run "xattr",
-        args: ["-dr", "com.apple.quarantine", "{{appdir}}/texstudio-{{version}}-osx{{arch}}.app"]
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/texstudio-{{version}}-osx-m1.app"]
   end
 
   # Check Bundle ID with `brew list-running-app-ids`. Locally cloned cask tap needed, run
