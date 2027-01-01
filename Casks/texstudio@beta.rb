@@ -1,6 +1,6 @@
 cask "texstudio@beta" do
-  version "4.9.11beta1"
-  sha256 "b9713ffbad1f8e46860270bf6014cf5921b0e8316a847911878214de71f52bca"
+  version "4.9.11beta2"
+  sha256 "ee5dc68590594b252fe3fcd97333a03f872f406c111253df72d5e30ced7f3bfd"
 
   url "https://github.com/texstudio-org/texstudio/releases/download/#{version}/texstudio-#{version}-osx-m1.zip"
   name "TeXstudio"
